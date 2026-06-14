@@ -318,10 +318,12 @@
             font-family: 'Raleway', sans-serif;
         }
 
-        .option-btn:hover {
-            border-color: #d4af37;
-            background: #fef9e7;
-            transform: translateX(8px);
+        @media (hover: hover) and (pointer: fine) {
+            .option-btn:hover {
+                border-color: #d4af37;
+                background: #fef9e7;
+                transform: translateX(8px);
+            }
         }
 
         .option-btn.selected {
@@ -508,11 +510,13 @@
             font-family: 'Raleway', sans-serif;
         }
 
-        button:hover {
-            background: #d4af37;
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        @media (hover: hover) and (pointer: fine) {
+            button:hover {
+                background: #d4af37;
+                color: white;
+                transform: translateY(-3px);
+                box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+            }
         }
 
         button:active {
