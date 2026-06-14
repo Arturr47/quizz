@@ -55,7 +55,6 @@
             border-radius: 20px;
             padding: 80px 60px;
             box-shadow: 0 20px 80px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(10px);
         }
 
         /* ===== WELCOME SCREEN ===== */
@@ -976,7 +975,8 @@
 
         function createConfetti() {
             const emojis = ['✨', '❤️', '🎁', '💕', '🎊'];
-            for (let i = 0; i < 15; i++) {
+            const count = window.innerWidth < 600 ? 8 : 15;
+            for (let i = 0; i < count; i++) {
                 setTimeout(() => {
                     const confetti = document.createElement('div');
                     confetti.className = 'confetti';
