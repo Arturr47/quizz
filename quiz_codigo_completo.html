@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Romantic Quiz Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            color: #2c2c2c;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeInScreen 1s ease-out;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        @keyframes fadeInScreen {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 80px 60px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===== WELCOME SCREEN ===== */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .welcome-accent {
+            display: inline-block;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            animation: delicateFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes delicateFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .welcome-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 15px;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.1rem;
+            color: #8b8b8b;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+
+        .love-box {
+            background: linear-gradient(135deg, #fff9f0 0%, #fef5e7 100%);
+            border: 1px solid #e8d5c4;
+            border-radius: 15px;
+            padding: 50px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: shimmer 6s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        .love-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .love-text {
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #2c2c2c;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .love-emoji {
+            font-size: 2.5rem;
+            display: inline-block;
+            margin: 0 8px;
+            animation: softPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.8; }
+        }
+
+        /* ===== RULES SCREEN ===== */
+        .rules-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .rules-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 15px;
+        }
+
+        .rules-subtitle {
+            font-size: 1rem;
+            color: #8b8b8b;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+        }
+
+        .rules-grid {
+            display: grid;
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .rule-card {
+            display: flex;
+            gap: 25px;
+            padding: 30px;
+            background: #fafaf8;
+            border-left: 3px solid #d4af37;
+            border-radius: 10px;
+            animation: slideInRule 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .rule-card:nth-child(1) { animation-delay: 0.1s; }
+        .rule-card:nth-child(2) { animation-delay: 0.2s; }
+        .rule-card:nth-child(3) { animation-delay: 0.3s; }
+        .rule-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInRule {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .rule-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #d4af37;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .rule-text {
+            font-size: 1rem;
+            color: #2c2c2c;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .gift-box {
+            background: linear-gradient(135deg, #fef9e7 0%, #fff8d6 100%);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+
+        .gift-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .gift-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 10px;
+        }
+
+        .gift-subtext {
+            font-size: 1rem;
+            color: #8b8b8b;
+            font-weight: 300;
+        }
+
+        /* ===== QUIZ SCREEN ===== */
+        .quiz-progress {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: #8b8b8b;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #8b6f47);
+            transition: width 0.4s ease;
+        }
+
+        .timer {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #d4af37;
+            transition: color 0.3s ease;
+        }
+
+        .timer.timer-warning {
+            color: #ef5350;
+        }
+
+        .question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            text-align: center;
+            margin-bottom: 50px;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .option-btn {
+            padding: 20px 25px;
+            background: #fafaf8;
+            border: 2px solid #e8e8e6;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 500;
+            text-align: left;
+            color: #2c2c2c;
+            position: relative;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .option-btn:hover {
+            border-color: #d4af37;
+            background: #fef9e7;
+            transform: translateX(8px);
+        }
+
+        .option-btn.selected {
+            border-color: #d4af37;
+            background: #fef9e7;
+        }
+
+        .option-btn.correct {
+            background: #e8f5e9;
+            border-color: #81c784;
+            color: #2c2c2c;
+            animation: correctFlash 0.6s ease;
+        }
+
+        .option-btn.incorrect {
+            background: #ffebee;
+            border-color: #ef5350;
+            animation: incorrectShake 0.4s ease;
+        }
+
+        @keyframes correctFlash {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .invalid-msg {
+            font-size: 0.95rem;
+            color: #ef5350;
+            font-weight: 500;
+            padding: 0 25px;
+            margin-top: -8px;
+            animation: fadeInScreen 0.3s ease-out;
+        }
+
+        .love-msg {
+            color: #d4af37;
+        }
+
+        .correct-msg {
+            color: #81c784;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        /* ===== RESULT SCREEN ===== */
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .result-emoji {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            animation: delicateSpin 1s ease;
+        }
+
+        @keyframes delicateSpin {
+            from { transform: scale(0.8) rotateY(0deg); opacity: 0; }
+            to { transform: scale(1) rotateY(0deg); opacity: 1; }
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+        }
+
+        .score-box {
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: #d4af37;
+            margin: 30px 0;
+            letter-spacing: 2px;
+        }
+
+        .result-message {
+            font-size: 1.1rem;
+            color: #2c2c2c;
+            line-height: 1.8;
+            margin: 30px 0;
+            font-weight: 400;
+        }
+
+        /* ===== COUPON ===== */
+        .coupon {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            padding: 50px 40px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coupon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .coupon-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .coupon-header {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .coupon-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .coupon-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 25px 0;
+            border: none;
+        }
+
+        .coupon-subtitle {
+            font-size: 1.1rem;
+            color: #8b8b8b;
+            font-weight: 300;
+            margin: 15px 0;
+            line-height: 1.7;
+        }
+
+        .coupon-code {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #d4af37;
+            letter-spacing: 3px;
+            margin: 25px 0;
+            text-transform: uppercase;
+        }
+
+        .coupon-validity {
+            font-size: 0.95rem;
+            color: #8b8b8b;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        /* ===== BUTTONS ===== */
+        button {
+            padding: 16px 50px;
+            border: 2px solid #d4af37;
+            background: white;
+            color: #2c2c2c;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 25px;
+            width: 100%;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        button:hover {
+            background: #d4af37;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .screen.active {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 40px 24px;
+                border-radius: 14px;
+            }
+
+            .welcome-accent {
+                font-size: 2.5rem;
+            }
+
+            .welcome-title {
+                font-size: 2.2rem;
+            }
+
+            .welcome-subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 30px;
+            }
+
+            .love-box {
+                padding: 30px 20px;
+                margin: 25px 0;
+            }
+
+            .love-text {
+                font-size: 1.1rem;
+            }
+
+            .love-emoji {
+                font-size: 2rem;
+            }
+
+            .rules-title {
+                font-size: 2rem;
+            }
+
+            .rules-grid {
+                gap: 15px;
+                margin: 30px 0;
+            }
+
+            .rule-card {
+                padding: 18px;
+                gap: 15px;
+            }
+
+            .rule-number {
+                font-size: 1.5rem;
+                min-width: 35px;
+            }
+
+            .rule-text {
+                font-size: 0.9rem;
+            }
+
+            .gift-box {
+                padding: 25px;
+                margin: 30px 0;
+            }
+
+            .gift-text {
+                font-size: 1.4rem;
+            }
+
+            .quiz-progress {
+                margin-bottom: 30px;
+            }
+
+            .timer {
+                font-size: 1.3rem;
+            }
+
+            .question-text {
+                font-size: 1.4rem;
+                margin-bottom: 30px;
+            }
+
+            .option-btn {
+                padding: 16px 18px;
+                font-size: 0.95rem;
+            }
+
+            .result-emoji {
+                font-size: 3rem;
+            }
+
+            .result-title {
+                font-size: 2rem;
+            }
+
+            .score-box {
+                font-size: 2.4rem;
+                margin: 20px 0;
+            }
+
+            .result-message {
+                font-size: 1rem;
+                margin: 20px 0;
+            }
+
+            button {
+                padding: 14px 30px;
+                font-size: 0.95rem;
+            }
+
+            .coupon {
+                padding: 30px 20px;
+                margin: 25px 0;
+            }
+
+            .coupon-title {
+                font-size: 2rem;
+            }
+
+            .coupon-subtitle {
+                font-size: 1rem;
+            }
+
+            .coupon-code {
+                font-size: 1.2rem;
+                letter-spacing: 1.5px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== WELCOME SCREEN ===== -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="container">
+            <div class="welcome-header">
+                <div class="welcome-accent">✨</div>
+                <h1 class="welcome-title">Hey Babe,<br>Welcome to My Quiz Game!</h1>
+                <p class="welcome-subtitle">For You, My Love</p>
+            </div>
+
+            <div class="love-box">
+                <div class="love-content">
+                    <p class="love-text">
+                        First of all, welcome babe...<br>I need to say I love you first hehe
+                    </p>
+                    <div>
+                        <span class="love-emoji">❤️</span>
+                        <span style="font-size: 1.4rem; font-weight: 300; color: #2c2c2c;">I LOVE YOU</span>
+                        <span class="love-emoji">❤️</span>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="goToRules()">Continue Reading</button>
+        </div>
+    </div>
+
+    <!-- ===== RULES SCREEN ===== -->
+    <div id="rulesScreen" class="screen">
+        <div class="container">
+            <div class="rules-header">
+                <h2 class="rules-title">How This Works</h2>
+                <p class="rules-subtitle">A Simple Guide</p>
+            </div>
+
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-number">1</div>
+                    <div class="rule-text">There are <strong>5 questions</strong> designed especially for you</div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">2</div>
+                    <div class="rule-text">Choose from <strong>4 options</strong> for each question</div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">3</div>
+                    <div class="rule-text">Every correct answer earns you <strong>one point</strong></div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">4</div>
+                    <div class="rule-text">At the end, there's a <strong>special gift</strong> waiting</div>
+                </div>
+            </div>
+
+            <div class="gift-box">
+                <div class="gift-icon">🎁</div>
+                <div class="gift-text">A Gift at the End is Waiting!</div>
+            </div>
+
+            <button onclick="goToQuiz()">Let's Begin</button>
+        </div>
+    </div>
+
+    <!-- ===== QUIZ SCREEN ===== -->
+    <div id="quizScreen" class="screen">
+        <div class="container">
+            <div class="quiz-progress">
+                <div class="progress-text">Question <span id="currentQ">1</span> of 5</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="timer" id="timer">15</div>
+            </div>
+
+            <div class="question-text" id="questionText"></div>
+
+            <div class="options-container" id="optionsContainer"></div>
+        </div>
+    </div>
+
+    <!-- ===== RESULT SCREEN ===== -->
+    <div id="resultScreen" class="screen">
+        <div class="container">
+            <div class="result-header">
+                <div class="result-emoji" id="resultEmoji">🎉</div>
+                <h2 class="result-title">Wonderful!</h2>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="score-box"><span id="scoreSpan">0</span>/5</div>
+                <p class="result-message" id="resultMessage"></p>
+            </div>
+
+            <div class="coupon">
+                <div class="coupon-content">
+                    <div class="coupon-header">🎁</div>
+                    <div class="coupon-title">COUPON VALID FOR:</div>
+                    <div class="coupon-subtitle">A Cute Date! Nice Food or Nice Sweets!</div>
+                    <hr class="coupon-divider">
+                    <div class="coupon-subtitle">Wherever YOU choose</div>
+                    <div class="coupon-code" id="couponCode">LOVE YOU BABY!</div>
+                    <div class="coupon-validity">Always valid for the person I love ❤️ — Coupon from Arturo!</div>
+                    <div class="coupon-validity">Take a screenshot to keep the coupon hehe 📸</div>
+                </div>
+            </div>
+
+            <button onclick="restartQuiz()">Take Again</button>
+        </div>
+    </div>
+
+    <script>
+        /* ===== ⚠️ AQUÍ VAN TUS PREGUNTAS ⚠️ ===== */
+        /* 
+            INSTRUCCIONES:
+            - "question": La pregunta que quieres hacer
+            - "options": Array con 4 opciones de respuesta
+            - "correct": El índice (0, 1, 2 o 3) de la respuesta correcta
+            
+            EJEMPLO:
+            {
+                question: "¿Cuál es mi comida favorita?",
+                options: ["Pizza", "Sushi", "Tacos", "Pasta"],
+                correct: 1  // La respuesta correcta es "Sushi" (índice 1)
+            }
+        */
+
+        const quizQuestions = [
+            {
+                question: "What did we eat on our first date?",
+                options: ["Hot Pot", "Korean BBQ", "Tacos", "Pasta"],
+                correct: 1,
+                correctMsg: "(that's right!)"
+            },
+            {
+                question: "What city did we travel to first?",
+                options: ["Seoul", "Kyoto", "Tokyo", "None of the above"],
+                correct: 2,
+                correctMsg: "correct!!!!"
+            },
+            {
+                question: "What would be my perfect plan with you?",
+                options: ["Something expensive and fancy", "Being together doing anything", "Going somewhere crowded", "Sleeping separately"],
+                correct: 1,
+                correctMsg: "everything with you babe is my perfect time!"
+            },
+            {
+                question: "What does Arturo like most about you?",
+                options: ["Your smile", "Your eyes", "Your personality", "Everything from Yeonjin"],
+                correct: 3,
+                correctMsg: "everything is the correct answer all the time!"
+            },
+            {
+                question: "Who loves the other the most?",
+                options: ["Arturo", "Yeonjin", "Both", "Neither"],
+                correct: 0,
+                forcedAnswer: true
+            },
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let timeLeft = 15;
+        let timerInterval = null;
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function goToRules() {
+            showScreen('rulesScreen');
+            createConfetti();
+        }
+
+        function goToQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            showScreen('quizScreen');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestion >= quizQuestions.length) {
+                showResult();
+                return;
+            }
+
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+
+            const progress = ((currentQuestion) / quizQuestions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.style.cssText = 'width: auto; margin: 0; padding: 20px 25px; border: 2px solid #e8e8e6;';
+                btn.onclick = (e) => selectAnswer(index, question.correct, e.currentTarget);
+                optionsContainer.appendChild(btn);
+            });
+
+            startTimer(question.correct);
+        }
+
+        function startTimer(correct) {
+            clearInterval(timerInterval);
+            timeLeft = 15;
+            const timerEl = document.getElementById('timer');
+            timerEl.textContent = timeLeft;
+            timerEl.classList.remove('timer-warning');
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+
+                if (timeLeft <= 5) {
+                    timerEl.classList.add('timer-warning');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    selectAnswer(-1, correct);
+                }
+            }, 1000);
+        }
+
+        function selectAnswer(selected, correct, btnEl) {
+            const question = quizQuestions[currentQuestion];
+
+            if (question.forcedAnswer && selected !== correct) {
+                if (selected !== -1 && btnEl) {
+                    document.querySelectorAll('.invalid-msg').forEach(el => el.remove());
+                    const msg = document.createElement('div');
+                    msg.className = 'invalid-msg';
+                    msg.textContent = 'Answer not valid 🫣';
+                    btnEl.insertAdjacentElement('afterend', msg);
+                    setTimeout(() => msg.remove(), 1500);
+                }
+                return;
+            }
+
+            clearInterval(timerInterval);
+            const options = document.querySelectorAll('.option-btn');
+
+            options.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === correct) {
+                    btn.classList.add('correct');
+                }
+                if (index === selected && selected !== correct) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            if (question.forcedAnswer && selected === correct && btnEl) {
+                const msg = document.createElement('div');
+                msg.className = 'invalid-msg love-msg';
+                msg.innerHTML = 'heheh i love you babe! 🥰<br>im playing babe i know you also love me a lot! 😘';
+                btnEl.insertAdjacentElement('afterend', msg);
+            }
+
+            if (question.correctMsg && selected === correct && btnEl) {
+                const msg = document.createElement('div');
+                msg.className = 'invalid-msg correct-msg';
+                msg.textContent = question.correctMsg;
+                btnEl.insertAdjacentElement('afterend', msg);
+            }
+
+            if (selected === correct) {
+                score++;
+                createConfetti();
+            }
+
+            const delay = (question.forcedAnswer && selected === correct) ? 5000 : 3500;
+            setTimeout(() => {
+                currentQuestion++;
+                loadQuestion();
+            }, delay);
+        }
+
+        function showResult() {
+            document.getElementById('scoreSpan').textContent = score;
+
+            const messages = [
+                "Well... maybe we need to talk more? 😄",
+                "Not bad at all! You tried your best! 😊",
+                "Not bad jagy! 2/5",
+                "Ok ok pretty well babe!! 3/5",
+                "Very nice babe!! 4/5!",
+                "You know me perfectly! I'm absolutely impressed! 💕"
+            ];
+
+            const emojis = ['😄', '😊', '😊', '🥰', '😍', '🎉'];
+
+            document.getElementById('resultMessage').textContent = messages[score];
+            document.getElementById('resultEmoji').textContent = emojis[score];
+
+            showScreen('resultScreen');
+            createConfetti();
+        }
+
+        function restartQuiz() {
+            showScreen('welcomeScreen');
+        }
+
+        function createConfetti() {
+            const emojis = ['✨', '❤️', '🎁', '💕', '🎊'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-50px';
+                    confetti.style.animation = `fall ${2 + Math.random() * 2}s linear`;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotateZ(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
